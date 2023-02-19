@@ -4,8 +4,6 @@ Run these commands just once to prepare your environment.
 
 Install go
 
-Go is backward compatible, so as long you have the latest go version you'll be able to run every go application.
-
 ```
 brew install go
 ```
@@ -32,7 +30,7 @@ echo 'export PATH='`go env GOPATH`'/bin:$PATH' >> ~/.zshrc && source ~/.zshrc
 
 ## Dependencies
 
-You will run go natively from your machine, but docker compose is used to provide supporting containers:
+You will run go natively from your machine, but **docker compose** is used to provide supporting containers:
 
 - [Postgres database](https://hub.docker.com/_/postgres)
 
