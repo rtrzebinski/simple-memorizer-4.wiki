@@ -1,5 +1,3 @@
-Local environment documentation.
-
 ## Setup
 
 Run these commands just once to prepare your environment.
