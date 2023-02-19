@@ -96,7 +96,7 @@ db: postgres
 port: 5430
 ```
 
-### Connection:
+### Connection
 
 ```
 PGPASSWORD=postgres psql -U postgres -d postgres --port 5430 --host localhost
