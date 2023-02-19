@@ -136,6 +136,12 @@ Seed db
 make seed
 ```
 
+Re-seed db
+
+```
+make reseed
+```
+
 ### Check open connections
 
 ```
