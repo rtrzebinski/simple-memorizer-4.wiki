@@ -1,5 +1,3 @@
-# Dev documentation - local environment
-
 ## Setup
 
 Run these commands just once to prepare your environment.
