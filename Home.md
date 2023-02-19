@@ -54,6 +54,33 @@ Check containers status:
 make ps
 ```
 
+
+# Run locally
+
+## Build
+
+```
+make build
+```
+
+### Run
+
+```
+make run
+```
+
+### Run tests
+
+```
+make test
+```
+
+### Short (unit) only
+
+```
+make test-short
+```
+
 # Database
 
 ## Database migrations
@@ -128,30 +155,4 @@ testdb=# select * from number_reservation;
 (1 row)
 
 testdb=# 
-```
-
-# Run locally
-
-## Build
-
-```
-make build
-```
-
-## Run
-
-```
-make run
-```
-
-## Run tests
-
-```
-make test
-```
-
-Short (unit) only
-
-```
-make test-short
 ```
