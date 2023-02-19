@@ -110,7 +110,7 @@ make migrate-down
 Create new migration:
 
 ```
-migrate create -ext sql -dir configs/migrations -seq create_table_foo
+migrate create -ext sql -dir migrations -seq create_table_foo
 ```
 
 ### Database connection
