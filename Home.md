@@ -55,9 +55,9 @@ make ps
 ```
 
 
-# Run locally
+## Run locally
 
-## Build
+### Build
 
 ```
 make build
@@ -81,9 +81,9 @@ make test
 make test-short
 ```
 
-# Database
+## Database
 
-## Database migrations
+### Database migrations
 
 Install [migrate](https://github.com/golang-migrate/migrate/) - run this (one off) before running your first migration:
 
@@ -109,7 +109,7 @@ Create new migration:
 migrate create -ext sql -dir configs/migrations -seq create_table_foo
 ```
 
-## Database connection
+### Database connection
 
 Note that PSQL is bound to custom port 5430 - see ./docker-compose.yml.
 
@@ -135,7 +135,7 @@ PGPASSWORD=postgres psql -U postgres -d postgres --port 5430 --host localhost
 SELECT * FROM pg_stat_activity;
 ```
 
-## Inspect DB when running integration test
+### Inspect DB when running integration test
 
 Set a breakpoint in your code, run test so it stops at the point when you can check DB state.
 
