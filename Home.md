@@ -1,3 +1,5 @@
+# Dev documentation - local environment
+
 ## Setup
 
 Run these commands just once to prepare your environment.
@@ -123,7 +125,7 @@ db: postgres
 port: 5430
 ```
 
-### CLI psql client:
+### CLI connection:
 
 ```
 PGPASSWORD=postgres psql -U postgres -d postgres --port 5430 --host localhost
