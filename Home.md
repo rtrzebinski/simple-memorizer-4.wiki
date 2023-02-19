@@ -59,16 +59,18 @@ make ps
 
 ## Run locally
 
-### Build
-
-```
-make build
-```
-
 ### Run
 
 ```
 make run
+```
+
+Open [http://localhost:8000](http://localhost:8000)
+
+### Build only
+
+```
+make build
 ```
 
 ### Run tests
