@@ -2,12 +2,18 @@
 
 Run these commands just once to prepare your environment.
 
-**Install go**
+Install go
 
 Go is backward compatible, so as long you have the latest go version you'll be able to run every go application.
 
 ```
 brew install go
+```
+
+Install [migrate](https://github.com/golang-migrate/migrate/).
+
+```
+brew install golang-migrate
 ```
 
 **Add GOPATH to your path**
@@ -107,12 +113,6 @@ PGPASSWORD=postgres psql -U postgres -d postgres --port 5430 --host localhost
 ```
 
 ### Migrations
-
-Install [migrate](https://github.com/golang-migrate/migrate/) - run this (one off) before running your first migration:
-
-```
-brew install golang-migrate
-```
 
 Run migrations:
 
