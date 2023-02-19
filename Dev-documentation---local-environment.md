@@ -82,6 +82,26 @@ make test-short
 
 ## Database
 
+### Credentials
+
+Note that PSQL is bound to custom port 5430 - see ./docker-compose.yml.
+
+Local db credentials to be used in SQL client:
+
+```
+localhost
+u: postgres
+p: postgres
+db: postgres
+port: 5430
+```
+
+### Connection:
+
+```
+PGPASSWORD=postgres psql -U postgres -d postgres --port 5430 --host localhost
+```
+
 ### Database migrations
 
 Install [migrate](https://github.com/golang-migrate/migrate/) - run this (one off) before running your first migration:
@@ -106,26 +126,6 @@ Create new migration:
 
 ```
 migrate create -ext sql -dir migrations -seq create_table_foo
-```
-
-### Database connection
-
-Note that PSQL is bound to custom port 5430 - see ./docker-compose.yml.
-
-Local db credentials to be used in SQL client:
-
-```
-localhost
-u: postgres
-p: postgres
-db: postgres
-port: 5430
-```
-
-### CLI connection:
-
-```
-PGPASSWORD=postgres psql -U postgres -d postgres --port 5430 --host localhost
 ```
 
 ### Check open connections
