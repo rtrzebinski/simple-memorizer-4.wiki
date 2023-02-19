@@ -63,12 +63,6 @@ make ps
 Install [migrate](https://github.com/golang-migrate/migrate/) - run this (one off) before running your first migration:
 
 ```
-go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@v4.15.2
-```
-
-Alternatively you can do that with brew:
-
-```
 brew install golang-migrate
 ```
 
@@ -92,7 +86,7 @@ migrate create -ext sql -dir configs/migrations -seq create_table_foo
 
 ## Database connection
 
-`Note that PSQL is bound to custom port 5430 - see .devcontainer/docker-compose.yml` - this is to avoid collisions with `uscweb` db that devs typically keep up most of the time.
+Note that PSQL is bound to custom port 5430 - see ./docker-compose.yml.
 
 Local db credentials to be used in SQL client:
 
@@ -108,16 +102,6 @@ port: 5430
 
 ```
 PGPASSWORD=postgres psql -U postgres -d postgres --port 5430 --host localhost
-```
-
-```
-$ PGPASSWORD=postgres psql -U postgres -d postgres --port 5430 --host localhost
-psql (10.22, server 14.6 (Debian 14.6-1.pgdg110+1))
-WARNING: psql major version 10, server major version 14.
-         Some psql features might not work.
-Type "help" for help.
-
-postgres=# 
 ```
 
 ### Check open connections
@@ -149,6 +133,18 @@ testdb=#
 ```
 
 # Run locally
+
+## Build
+
+```
+make build
+```
+
+## Run
+
+```
+make run
+```
 
 ## Run tests
 
