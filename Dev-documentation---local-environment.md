@@ -24,7 +24,7 @@ For Zsh:
 echo 'export PATH='`go env GOPATH`'/bin:$PATH' >> ~/.zshrc && source ~/.zshrc
 ```
 
-## Manage containers
+## Dependencies
 
 You will run go natively from your machine, but docker compose is used to provide supporting containers:
 
@@ -172,4 +172,14 @@ testdb=# select * from number_reservation;
 (1 row)
 
 testdb=# 
+```
+
+## Docker
+
+```
+docker build --tag sm-test .
+```
+
+```
+docker run -p 8000:8000 sm-test
 ```
