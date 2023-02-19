@@ -54,10 +54,7 @@ Check containers status:
 make ps
 ```
 
-
-## Run locally
-
-### Run
+## Run
 
 ```
 make run
@@ -65,19 +62,19 @@ make run
 
 Open [http://localhost:8000](http://localhost:8000)
 
-### Build only
+## Build only
 
 ```
 make build
 ```
 
-### Run tests
+## Run tests
 
 ```
 make test
 ```
 
-### Short (unit) only
+## Short (unit) only
 
 ```
 make test-short
