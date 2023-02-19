@@ -102,7 +102,7 @@ port: 5430
 PGPASSWORD=postgres psql -U postgres -d postgres --port 5430 --host localhost
 ```
 
-### Database migrations
+### Migrations
 
 Install [migrate](https://github.com/golang-migrate/migrate/) - run this (one off) before running your first migration:
 
@@ -126,6 +126,14 @@ Create new migration:
 
 ```
 migrate create -ext sql -dir migrations -seq create_table_foo
+```
+
+### Seeders
+
+Seed db
+
+```
+make seed
 ```
 
 ### Check open connections
