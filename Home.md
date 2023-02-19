@@ -32,10 +32,6 @@ You will run go natively from your machine, but docker compose is used to provid
 
 - [Postgres database](https://hub.docker.com/_/postgres)
 
-- [PubSub emulator](https://hub.docker.com/r/google/cloud-sdk)
-
-- [Google Cloud Storage emulator](https://github.com/fsouza/fake-gcs-server)
-
 Bring containers up:
 
 ```
