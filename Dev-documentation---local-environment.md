@@ -112,6 +112,18 @@ PGPASSWORD=postgres psql -U postgres -d postgres --port 5430 --host localhost
 
 ### Migrations
 
+Install [migrate](https://github.com/golang-migrate/migrate/) - run this (one off) before running your first migration:
+
+```
+go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@v4.15.2
+```
+
+Alternatively you can do that with brew:
+
+```
+brew install golang-migrate
+```
+
 Run migrations:
 
 ```
