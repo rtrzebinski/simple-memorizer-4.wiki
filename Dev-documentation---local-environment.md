@@ -187,9 +187,8 @@ testdb=#
 ## Docker
 
 ```
-docker build --tag sm-test .
-```
-
-```
-docker run -p 8000:8000 sm-test
+docker build --tag rtrzebinski/sm4:latest .
+docker push rtrzebinski/sm4:latest
+docker run -p 8000:8000 rtrzebinski/sm4:latest
+docker run -it rtrzebinski/sm4:latest /bin/sh
 ```
