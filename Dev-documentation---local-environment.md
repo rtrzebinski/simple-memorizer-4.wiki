@@ -164,7 +164,7 @@ SELECT * FROM pg_stat_activity;
 
 ### Inspect DB when running integration test
 
-Set a breakpoint in your code, run test so it stops at the point when you can check DB state.
+Set a `time.Sleep(1000 * time.Second)`, run test so it stops at the point when you can check DB state.
 
 Use `docker ps` to find port of your DB container.
 
