@@ -175,13 +175,12 @@ WARNING: psql major version 10, server major version 14.
          Some psql features might not work.
 Type "help" for help.
 
-testdb=# select * from number_reservation;
- number | process_id |         created_at         | source | country | year 
---------+------------+----------------------------+--------+---------+------
-        |            | 2022-11-14 08:40:32.189413 |        |         | 
-(1 row)
-
-testdb=# 
+testdb=# select * from exercise;
+ id | lesson_id |               question               |                answer                
+----+-----------+--------------------------------------+--------------------------------------
+  1 |         1 | e6ac4b4f-a07e-48b6-9a6b-595426fe35a6 | fc38a6f8-ab33-4fb6-96da-46a27e53344b
+  2 |         2 | another                              | b89fa3da-1a91-4a4f-b4e6-a2ea43410d3c
+(2 rows)
 ```
 
 ## Docker
