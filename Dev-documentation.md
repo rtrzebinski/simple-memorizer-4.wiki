@@ -29,7 +29,7 @@ dd-db                          Docker-desktop k8s db cli
 dd-seed                        Docker-desktop k8s db seed
 ```
 
-## Setup
+## Run locally on a Mac
 
 Run these commands just once to prepare your environment.
 
@@ -230,7 +230,7 @@ docker run -p 8000:8000 rtrzebinski/sm4:latest
 docker run -it rtrzebinski/sm4:latest /bin/sh
 ```
 
-## Docker-desktop k8s
+## Run locally in docker-desktop k8s cluster
 
 ```
 air simple-memorizer-4 $ make
