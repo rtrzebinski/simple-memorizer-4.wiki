@@ -233,7 +233,7 @@ testdb=# select * from exercise;
 ## Run locally in docker-desktop k8s cluster
 
 ```
-air simple-memorizer-4 $ make
+$ make
 (...)
 dd-deploy                      Docker-desktop k8s deploy
 dd-delete                      Docker-desktop k8s delete
