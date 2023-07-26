@@ -45,6 +45,7 @@ docker run -p 8000:8000 rtrzebinski/sm4:latest
 docker run -it rtrzebinski/sm4:latest /bin/sh
 ```
 
+
 ## Run locally on a Mac
 
 Run these commands just once to prepare your environment.
