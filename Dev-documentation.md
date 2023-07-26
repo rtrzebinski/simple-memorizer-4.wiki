@@ -22,6 +22,7 @@ test                           Test all
 test-short                     Test short (unit)
 dev                            Prepare dev environment (stop + start + migrate + seed)
 dd-deploy                      Docker-desktop k8s deploy
+dd-rollout                     Docker-desktop k8s rollout
 dd-delete                      Docker-desktop k8s delete
 dd-logs                        Docker-desktop k8s logs
 dd-sh                          Docker-desktop k8s shell
@@ -236,6 +237,7 @@ testdb=# select * from exercise;
 $ make
 (...)
 dd-deploy                      Docker-desktop k8s deploy
+dd-rollout                     Docker-desktop k8s rollout
 dd-delete                      Docker-desktop k8s delete
 dd-logs                        Docker-desktop k8s logs
 dd-sh                          Docker-desktop k8s shell
@@ -262,6 +264,15 @@ job.batch/sm4-migration-job created
 ```
 
 Open [http://localhost:9000/lessons](http://localhost:9000/lessons)
+
+### Rollout
+
+```
+$ make dd-rollout
+kubectl rollout restart deployment.apps/sm4-web-deployment
+deployment.apps/sm4-web-deployment restarted
+==> Running on http://localhost:9000 
+```
 
 ### DB Seeders
 
