@@ -131,9 +131,7 @@ make test
 make test-short
 ```
 
-### Database
-
-Credentials
+### DB Credentials
 
 Note that PSQL is bound to custom port 5430 - see ./docker-compose.yml.
 
@@ -147,7 +145,7 @@ db: postgres
 port: 5430
 ```
 
-Connection
+### DB Connection
 
 ```
 make db
@@ -189,7 +187,7 @@ Create new migration:
 migrate create -ext sql -dir migrations -seq create_table_foo
 ```
 
-### Seeders
+### DB Seeders
 
 Seed db
 
@@ -203,13 +201,13 @@ Re-seed db
 make reseed
 ```
 
-### Check open connections
+### DB Check open connections
 
 ```
 SELECT * FROM pg_stat_activity;
 ```
 
-### Inspect DB when running integration test
+### DB inspect when running integration test
 
 Set a `time.Sleep(1000 * time.Second)`, run test so it stops at the point when you can check DB state.
 
@@ -259,7 +257,7 @@ job.batch/sm4-migration-job created
 ==> Running on http://localhost:9000 
 ```
 
-### Seed example data
+### DB Seed example data
 
 ```
 air simple-memorizer-4 $ make dd-seed
