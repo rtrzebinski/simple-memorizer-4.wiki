@@ -243,6 +243,8 @@ dd-seed                        Docker-desktop k8s db seed
 
 ### Deploy
 
+Will deploy the app and run DB migrations
+
 ```
 $ make dd-deploy
 kubectl apply -f k8s/docker-desktop.yaml
@@ -257,7 +259,7 @@ job.batch/sm4-migration-job created
 ==> Running on http://localhost:9000 
 ```
 
-### DB Seed example data
+### DB Seeders
 
 ```
 air simple-memorizer-4 $ make dd-seed
