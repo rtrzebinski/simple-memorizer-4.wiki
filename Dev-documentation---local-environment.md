@@ -21,6 +21,12 @@ run                            Build and run locally
 test                           Test all
 test-short                     Test short (unit)
 dev                            Prepare dev environment (stop + start + migrate + seed)
+dd-deploy                      Docker-desktop k8s deploy
+dd-delete                      Docker-desktop k8s delete
+dd-logs                        Docker-desktop k8s logs
+dd-sh                          Docker-desktop k8s shell
+dd-db                          Docker-desktop k8s db cli
+dd-seed                        Docker-desktop k8s db seed
 ```
 
 ## Setup
@@ -222,4 +228,40 @@ docker push rtrzebinski/sm4:latest
 docker run -p 8000:8000 rtrzebinski/sm4:latest
 
 docker run -it rtrzebinski/sm4:latest /bin/sh
+```
+
+## Docker-desktop k8s
+
+```
+air simple-memorizer-4 $ make
+(...)
+dd-deploy                      Docker-desktop k8s deploy
+dd-delete                      Docker-desktop k8s delete
+dd-logs                        Docker-desktop k8s logs
+dd-sh                          Docker-desktop k8s shell
+dd-db                          Docker-desktop k8s db cli
+dd-seed                        Docker-desktop k8s db seed
+```
+
+### Deploy
+
+```
+$ make dd-deploy
+kubectl apply -f k8s/docker-desktop.yaml
+deployment.apps/sm4-web-deployment created
+service/sm4-lb created
+persistentvolume/postgresdb-persistent-volume created
+persistentvolumeclaim/db-persistent-volume-claim created
+configmap/db-secret-credentials created
+deployment.apps/postgresdb created
+service/postgresdb created
+job.batch/sm4-migration-job created
+==> Running on http://localhost:9000 
+```
+
+### Seed example data
+
+```
+air simple-memorizer-4 $ make dd-seed
+\033[32;01m==> Seeding the db for sm... \033[0m
 ```
