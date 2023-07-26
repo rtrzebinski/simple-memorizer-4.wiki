@@ -261,9 +261,11 @@ job.batch/sm4-migration-job created
 ==> Running on http://localhost:9000 
 ```
 
+Open [http://localhost:9000/lessons](http://localhost:9000/lessons)
+
 ### DB Seeders
 
 ```
-air simple-memorizer-4 $ make dd-seed
+$ make dd-seed
 \033[32;01m==> Seeding the db for sm... \033[0m
 ```
