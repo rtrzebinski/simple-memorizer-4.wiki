@@ -29,6 +29,21 @@ dd-db                          Docker-desktop k8s db cli
 dd-seed                        Docker-desktop k8s db seed
 ```
 
+## Docker
+
+```
+// on x86
+docker build --tag rtrzebinski/sm4:latest .
+
+// on ARM machine build x86 image
+docker buildx build --platform linux/amd64 --tag rtrzebinski/sm4:latest .
+
+docker push rtrzebinski/sm4:latest
+
+docker run -p 8000:8000 rtrzebinski/sm4:latest
+
+docker run -it rtrzebinski/sm4:latest /bin/sh
+
 ## Run locally on a Mac
 
 Run these commands just once to prepare your environment.
@@ -214,20 +229,7 @@ testdb=# select * from exercise;
 (2 rows)
 ```
 
-## Docker
 
-```
-// on x86
-docker build --tag rtrzebinski/sm4:latest .
-
-// on ARM machine build x86 image
-docker buildx build --platform linux/amd64 --tag rtrzebinski/sm4:latest .
-
-docker push rtrzebinski/sm4:latest
-
-docker run -p 8000:8000 rtrzebinski/sm4:latest
-
-docker run -it rtrzebinski/sm4:latest /bin/sh
 ```
 
 ## Run locally in docker-desktop k8s cluster
