@@ -45,7 +45,6 @@ docker run -p 8000:8000 rtrzebinski/sm4:latest
 docker run -it rtrzebinski/sm4:latest /bin/sh
 ```
 
-
 ## Run locally on a Mac
 
 Run these commands just once to prepare your environment.
@@ -76,7 +75,7 @@ For Zsh:
 echo 'export PATH='`go env GOPATH`'/bin:$PATH' >> ~/.zshrc && source ~/.zshrc
 ```
 
-## Dependencies
+### Dependencies
 
 You will run go natively from your machine, but **docker compose** is used to provide supporting containers:
 
@@ -106,7 +105,7 @@ Check containers status:
 make ps
 ```
 
-## Run
+### Run
 
 ```
 make run
@@ -114,27 +113,27 @@ make run
 
 Open [http://localhost:8000](http://localhost:8000)
 
-## Build only
+### Build only
 
 ```
 make build
 ```
 
-## Run tests
+### Run tests
 
 ```
 make test
 ```
 
-## Short (unit) only
+### Short (unit) only
 
 ```
 make test-short
 ```
 
-## Database
+### Database
 
-### Credentials
+Credentials
 
 Note that PSQL is bound to custom port 5430 - see ./docker-compose.yml.
 
@@ -148,7 +147,7 @@ db: postgres
 port: 5430
 ```
 
-### Connection
+Connection
 
 ```
 make db
@@ -158,7 +157,7 @@ make db
 PGPASSWORD=postgres psql -U postgres -d postgres --port 5430 --host localhost
 ```
 
-### Migrations
+### DB Migrations
 
 Install [migrate](https://github.com/golang-migrate/migrate/) - run this (one off) before running your first migration:
 
@@ -230,7 +229,6 @@ testdb=# select * from exercise;
   2 |         2 | another                              | b89fa3da-1a91-4a4f-b4e6-a2ea43410d3c
 (2 rows)
 ```
-
 
 ## Run locally in docker-desktop k8s cluster
 
