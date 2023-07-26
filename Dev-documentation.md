@@ -43,6 +43,7 @@ docker push rtrzebinski/sm4:latest
 docker run -p 8000:8000 rtrzebinski/sm4:latest
 
 docker run -it rtrzebinski/sm4:latest /bin/sh
+```
 
 ## Run locally on a Mac
 
@@ -229,8 +230,6 @@ testdb=# select * from exercise;
 (2 rows)
 ```
 
-
-```
 
 ## Run locally in docker-desktop k8s cluster
 
