@@ -1,41 +1,4 @@
-## Makefile
-
-```
-$ make
-target                         help
-------                         ----
-help                           Show this help
-dev                            Prepare local dev environment (stop + start + migrate + seed)
-start                          Start docker-compose containers
-stop                           Stop docker-compose containers
-ps                             Show running containers
-restart                        Stop and start containers
-destroy                        Stop containers and remove volumes
-migrate                        Run db migrations (migrate up)
-migrate-down                   Revert db migrations (migrate down)
-migrate-drop                   Drop db without confirmation (migrate drop)
-seed                           Seed the database with some example data
-reseed                         Destroy, recreate and seed the database (no confirmation)
-db                             Db CLI client connection
-build                          Build client and server
-run                            Build and run locally
-test                           Test all
-test-short                     Test short (unit)
-k8s-deploy-all                 Kubernetes deploy all objects
-k8s-delete-all                 Kubernetes delete all objects
-k8s-deploy                     Kubernetes deploy
-k8s-rollout                    Kubernetes rollout
-k8s-delete                     Kubernetes delete
-k8s-logs                       Kubernetes web app logs
-k8s-sh                         Kubernetes web app shell
-k8s-db                         Kubernetes db cli
-k8s-db-migrate                 Kubernetes db migrate
-k8s-db-seed                    Kubernetes db seed
-k8s-db-backup-cronjob-deploy   Kubernetes db backup CRON job deploy
-k8s-db-backup-cronjob-delete   Kubernetes db backup CRON job delete
-```
-
-## Docker
+## Docker image
 
 [https://hub.docker.com/repository/docker/rtrzebinski/sm4/general](https://hub.docker.com/repository/docker/rtrzebinski/sm4/general)
 
@@ -54,6 +17,28 @@ docker run -it rtrzebinski/sm4:latest /bin/sh
 ```
 
 ## Run locally on a Mac
+
+```
+$ make
+(...)
+dev                            Prepare local dev environment (stop + start + migrate + seed)
+start                          Start docker-compose containers
+stop                           Stop docker-compose containers
+ps                             Show running containers
+restart                        Stop and start containers
+destroy                        Stop containers and remove volumes
+migrate                        Run db migrations (migrate up)
+migrate-down                   Revert db migrations (migrate down)
+migrate-drop                   Drop db without confirmation (migrate drop)
+seed                           Seed the database with some example data
+reseed                         Destroy, recreate and seed the database (no confirmation)
+db                             Db CLI client connection
+build                          Build client and server
+run                            Build and run locally
+test                           Test all
+test-short                     Test short (unit)
+(...)
+```
 
 Run these commands just once to prepare your environment.
 
@@ -236,7 +221,7 @@ testdb=# select * from exercise;
 (2 rows)
 ```
 
-## Run locally in k8s cluster
+## Run in k8s cluster
 
 ```
 $ make
@@ -253,26 +238,4 @@ k8s-db-migrate                 Kubernetes db migrate
 k8s-db-seed                    Kubernetes db seed
 k8s-db-backup-cronjob-deploy   Kubernetes db backup CRON job deploy
 k8s-db-backup-cronjob-delete   Kubernetes db backup CRON job delete
-```
-
-### Deploy
-
-Will deploy the app and run DB migrations
-
-```
-$ make k8s-deploy
-```
-
-Open [http://localhost:9000/lessons](http://localhost:9000/lessons)
-
-### Rollout
-
-```
-$ make k8s-rollout
-```
-
-### DB Seeders
-
-```
-$ make k8s-db-seed
 ```
