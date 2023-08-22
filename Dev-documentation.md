@@ -5,8 +5,9 @@ $ make
 target                         help
 ------                         ----
 help                           Show this help
-start                          Start containers (docker compose up)
-stop                           Stop containers (docker compose down)
+dev                            Prepare local dev environment (stop + start + migrate + seed)
+start                          Start docker-compose containers
+stop                           Stop docker-compose containers
 ps                             Show running containers
 restart                        Stop and start containers
 destroy                        Stop containers and remove volumes
@@ -20,14 +21,18 @@ build                          Build client and server
 run                            Build and run locally
 test                           Test all
 test-short                     Test short (unit)
-dev                            Prepare dev environment (stop + start + migrate + seed)
-dd-deploy                      Docker-desktop k8s deploy
-dd-rollout                     Docker-desktop k8s rollout
-dd-delete                      Docker-desktop k8s delete
-dd-logs                        Docker-desktop k8s logs
-dd-sh                          Docker-desktop k8s shell
-dd-db                          Docker-desktop k8s db cli
-dd-seed                        Docker-desktop k8s db seed
+k8s-deploy-all                 Kubernetes deploy all objects
+k8s-delete-all                 Kubernetes delete all objects
+k8s-deploy                     Kubernetes deploy
+k8s-rollout                    Kubernetes rollout
+k8s-delete                     Kubernetes delete
+k8s-logs                       Kubernetes web app logs
+k8s-sh                         Kubernetes web app shell
+k8s-db                         Kubernetes db cli
+k8s-db-migrate                 Kubernetes db migrate
+k8s-db-seed                    Kubernetes db seed
+k8s-db-backup-cronjob-deploy   Kubernetes db backup CRON job deploy
+k8s-db-backup-cronjob-delete   Kubernetes db backup CRON job delete
 ```
 
 ## Docker
@@ -231,18 +236,23 @@ testdb=# select * from exercise;
 (2 rows)
 ```
 
-## Run locally in docker-desktop k8s cluster
+## Run locally in k8s cluster
 
 ```
 $ make
 (...)
-dd-deploy                      Docker-desktop k8s deploy
-dd-rollout                     Docker-desktop k8s rollout
-dd-delete                      Docker-desktop k8s delete
-dd-logs                        Docker-desktop k8s logs
-dd-sh                          Docker-desktop k8s shell
-dd-db                          Docker-desktop k8s db cli
-dd-seed                        Docker-desktop k8s db seed
+k8s-deploy-all                 Kubernetes deploy all objects
+k8s-delete-all                 Kubernetes delete all objects
+k8s-deploy                     Kubernetes deploy
+k8s-rollout                    Kubernetes rollout
+k8s-delete                     Kubernetes delete
+k8s-logs                       Kubernetes web app logs
+k8s-sh                         Kubernetes web app shell
+k8s-db                         Kubernetes db cli
+k8s-db-migrate                 Kubernetes db migrate
+k8s-db-seed                    Kubernetes db seed
+k8s-db-backup-cronjob-deploy   Kubernetes db backup CRON job deploy
+k8s-db-backup-cronjob-delete   Kubernetes db backup CRON job delete
 ```
 
 ### Deploy
@@ -250,17 +260,7 @@ dd-seed                        Docker-desktop k8s db seed
 Will deploy the app and run DB migrations
 
 ```
-$ make dd-deploy
-kubectl apply -f k8s/docker-desktop.yaml
-deployment.apps/sm4-web-deployment created
-service/sm4-lb created
-persistentvolume/postgresdb-persistent-volume created
-persistentvolumeclaim/db-persistent-volume-claim created
-configmap/db-secret-credentials created
-deployment.apps/postgresdb created
-service/postgresdb created
-job.batch/sm4-migration-job created
-==> Running on http://localhost:9000 
+$ make k8s-deploy
 ```
 
 Open [http://localhost:9000/lessons](http://localhost:9000/lessons)
@@ -268,15 +268,11 @@ Open [http://localhost:9000/lessons](http://localhost:9000/lessons)
 ### Rollout
 
 ```
-$ make dd-rollout
-kubectl rollout restart deployment.apps/sm4-web-deployment
-deployment.apps/sm4-web-deployment restarted
-==> Running on http://localhost:9000 
+$ make k8s-rollout
 ```
 
 ### DB Seeders
 
 ```
-$ make dd-seed
-\033[32;01m==> Seeding the db for sm... \033[0m
+$ make k8s-db-seed
 ```
