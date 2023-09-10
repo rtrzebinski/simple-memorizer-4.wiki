@@ -18,6 +18,15 @@ docker run -it rtrzebinski/sm4:latest /bin/sh
 
 ## Run locally on a Mac
 
+Requirements
+
+```
+brew install go
+go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@v4.15.2
+```
+
+Makefile
+
 ```
 $ make
 (...)
