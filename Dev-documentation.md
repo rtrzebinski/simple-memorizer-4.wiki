@@ -18,18 +18,24 @@ docker run -it rtrzebinski/sm4:latest /bin/sh
 
 ## Run locally on a Mac
 
-Requirements
+Run these commands just once to prepare your environment.
+
+Install [Homebrew](https://brew.sh)
 
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
+Install go
+
 ```
 brew install go
 ```
 
+Install [migrate](https://github.com/golang-migrate/migrate/).
+
 ```
-go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@v4.15.2
+brew install golang-migrate
 ```
 
 Makefile
@@ -54,20 +60,6 @@ run                            Build and run locally
 test                           Test all
 test-short                     Test short (unit)
 (...)
-```
-
-Run these commands just once to prepare your environment.
-
-Install go
-
-```
-brew install go
-```
-
-Install [migrate](https://github.com/golang-migrate/migrate/).
-
-```
-brew install golang-migrate
 ```
 
 **Add GOPATH to your path**
