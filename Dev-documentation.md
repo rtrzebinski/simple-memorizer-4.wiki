@@ -8,7 +8,7 @@ Install [Homebrew](https://brew.sh)
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-Install [Go](https://formulae.brew.sh/formula/go)
+Install [go](https://formulae.brew.sh/formula/go)
 
 ```
 brew install go
