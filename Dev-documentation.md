@@ -1,6 +1,6 @@
 ## Run locally on a Mac
 
-Run these commands just once to prepare your environment.
+### Prerequisites
 
 Install [Homebrew](https://brew.sh)
 
@@ -20,7 +20,21 @@ Install [migrate](https://github.com/golang-migrate/migrate/).
 brew install golang-migrate
 ```
 
-Makefile
+**Add GOPATH to your path**
+
+For bash:
+
+```
+echo 'export PATH='`go env GOPATH`'/bin:$PATH' >> ~/.bash_profile && source ~/.bash_profile
+```
+
+For Zsh:
+
+```
+echo 'export PATH='`go env GOPATH`'/bin:$PATH' >> ~/.zshrc && source ~/.zshrc
+```
+
+### Makefile
 
 ```
 $ make
@@ -42,20 +56,6 @@ run                            Build and run locally
 test                           Test all
 test-short                     Test short (unit)
 (...)
-```
-
-**Add GOPATH to your path**
-
-For bash:
-
-```
-echo 'export PATH='`go env GOPATH`'/bin:$PATH' >> ~/.bash_profile && source ~/.bash_profile
-```
-
-For Zsh:
-
-```
-echo 'export PATH='`go env GOPATH`'/bin:$PATH' >> ~/.zshrc && source ~/.zshrc
 ```
 
 ### Dependencies
