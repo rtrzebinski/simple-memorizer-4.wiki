@@ -21,7 +21,14 @@ docker run -it rtrzebinski/sm4:latest /bin/sh
 Requirements
 
 ```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+```
 brew install go
+```
+
+```
 go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@v4.15.2
 ```
 
