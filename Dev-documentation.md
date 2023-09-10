@@ -1,21 +1,3 @@
-## Docker image
-
-[https://hub.docker.com/repository/docker/rtrzebinski/sm4/general](https://hub.docker.com/repository/docker/rtrzebinski/sm4/general)
-
-```
-// on x86
-docker build --tag rtrzebinski/sm4:latest .
-
-// on ARM machine build x86 image
-docker buildx build --platform linux/amd64 --tag rtrzebinski/sm4:latest .
-
-docker push rtrzebinski/sm4:latest
-
-docker run -p 8000:8000 rtrzebinski/sm4:latest
-
-docker run -it rtrzebinski/sm4:latest /bin/sh
-```
-
 ## Run locally on a Mac
 
 Run these commands just once to prepare your environment.
@@ -26,7 +8,7 @@ Install [Homebrew](https://brew.sh)
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-Install go
+Install [Go](https://formulae.brew.sh/formula/go)
 
 ```
 brew install go
@@ -246,4 +228,22 @@ k8s-db-migrate                 Kubernetes db migrate
 k8s-db-seed                    Kubernetes db seed
 k8s-db-backup-cronjob-deploy   Kubernetes db backup CRON job deploy
 k8s-db-backup-cronjob-delete   Kubernetes db backup CRON job delete
+```
+
+## Docker image
+
+[https://hub.docker.com/repository/docker/rtrzebinski/sm4/general](https://hub.docker.com/repository/docker/rtrzebinski/sm4/general)
+
+```
+// on x86
+docker build --tag rtrzebinski/sm4:latest .
+
+// on ARM machine build x86 image
+docker buildx build --platform linux/amd64 --tag rtrzebinski/sm4:latest .
+
+docker push rtrzebinski/sm4:latest
+
+docker run -p 8000:8000 rtrzebinski/sm4:latest
+
+docker run -it rtrzebinski/sm4:latest /bin/sh
 ```
