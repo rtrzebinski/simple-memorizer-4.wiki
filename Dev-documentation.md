@@ -235,11 +235,7 @@ k8s-db-backup-cronjob-delete   Kubernetes db backup CRON job delete
 [https://hub.docker.com/repository/docker/rtrzebinski/sm4/general](https://hub.docker.com/repository/docker/rtrzebinski/sm4/general)
 
 ```
-// on x86
-docker build --tag rtrzebinski/sm4:latest .
-
-// on ARM machine build x86 image
-docker buildx build --platform linux/amd64 --tag rtrzebinski/sm4:latest .
+docker build --platform linux/amd64 --tag rtrzebinski/sm4:latest .
 
 docker push rtrzebinski/sm4:latest
 
