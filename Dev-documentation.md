@@ -1,5 +1,13 @@
 ## Run locally on a Mac
 
+### Quick start
+
+```
+make deps
+make dev
+make start
+```
+
 ### Prerequisites
 
 Install [Homebrew](https://brew.sh)
