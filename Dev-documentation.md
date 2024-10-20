@@ -36,9 +36,14 @@ echo 'export PATH='`go env GOPATH`'/bin:$PATH' >> ~/.zshrc && source ~/.zshrc
 
 ### Makefile
 
+Use `make` commands to manage the development environment.
+
 ```
-$ make
-(...)
+make
+target                         help
+------                         ----
+help                           Show this help
+deps                           Install local environment dependencies
 dev                            Prepare local dev environment (stop + start + migrate + seed)
 start                          Start docker-compose containers
 stop                           Stop docker-compose containers
@@ -55,12 +60,22 @@ build                          Build client and server
 run                            Build and run locally
 test                           Test all
 test-short                     Test short (unit)
-(...)
+go-deps-update                 Update GO dependencies
+k8s-start                      Kubernetes create all objects (Docker hub tag 'latest' image)
+k8s-status                     Kubernetes show all objects
+k8s-stop                       Kubernetes delete all objects
+k8s-reset                      Kubernetes stop and start
+k8s-rollout                    Kubernetes rollout (Docker hub tag 'latest' image)
+k8s-logs                       Kubernetes web app logs
+k8s-sh                         Kubernetes web app shell
+k8s-db                         Kubernetes db cli
+k8s-db-migrate                 Kubernetes db migrate
+k8s-db-seed                    Kubernetes db seed
 ```
 
-### Dependencies
+### Start local development environment
 
-You will run go natively from your machine, but **docker compose** is used to provide supporting containers:
+You will run Go natively from your machine, but **docker compose** is used to provide supporting containers:
 
 - [Postgres database](https://hub.docker.com/_/postgres)
 
@@ -116,7 +131,7 @@ make test-short
 
 ### DB Credentials
 
-Note that PSQL is bound to custom port 5430 - see ./docker-compose.yml.
+Note that PSQL is bound to a custom port 5430 - see ./docker-compose.yml.
 
 Local db credentials to be used in SQL client:
 
@@ -192,7 +207,7 @@ SELECT * FROM pg_stat_activity;
 
 ### DB inspect when running integration test
 
-Set a `time.Sleep(1000 * time.Second)`, run test so it stops at the point when you can check DB state.
+Set a `time.Sleep(1000 * time.Second)` (or a debugger breakpoint), run test so it stops at the point when you can check DB state.
 
 Use `docker ps` to find port of your DB container.
 
@@ -230,7 +245,7 @@ k8s-db-backup-cronjob-deploy   Kubernetes db backup CRON job deploy
 k8s-db-backup-cronjob-delete   Kubernetes db backup CRON job delete
 ```
 
-## Docker image
+## Docker image commands
 
 [https://hub.docker.com/repository/docker/rtrzebinski/sm4/general](https://hub.docker.com/repository/docker/rtrzebinski/sm4/general)
 
