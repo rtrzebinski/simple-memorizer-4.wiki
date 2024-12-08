@@ -278,3 +278,13 @@ docker build -f Dockerfile-worker --platform linux/amd64 --tag rtrzebinski/sm4-w
 
 docker push rtrzebinski/sm4-worker:latest
 ```
+
+### Auth
+
+[https://hub.docker.com/r/rtrzebinski/sm4-auth](https://hub.docker.com/r/rtrzebinski/sm4-auth)
+
+```
+docker build -f Dockerfile-auth --platform linux/amd64 --tag rtrzebinski/sm4-auth:latest .
+
+docker push rtrzebinski/sm4-auth:latest
+```
